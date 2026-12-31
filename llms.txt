@@ -1,0 +1,5 @@
+# Skill em Quarentena
+
+Desktop local que inventaria skills de agente, lê SKILL.md e scripts sem executar nada e entrega quarentena com roteiro de remoção e rotação.
+
+Fonte do caso: JFrog via InfraFort e Dinero, 21 e 22/12/2026; análise de mercado de 22/12/2026. Demonstração: https://manoelvictord.github.io/skill-em-quarentena/ Código: https://github.com/ManoelVictorD/skill-em-quarentena

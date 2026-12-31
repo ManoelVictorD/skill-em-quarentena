@@ -1,0 +1,27 @@
+{
+  "nome": "skill-em-quarentena",
+  "tipo_interface": "Desktop",
+  "secoes": [
+    "ficha",
+    "formulario-textarea",
+    "veredito"
+  ],
+  "header_nav": "ficha-papel",
+  "cards": {
+    "geometria": "ficha-sombra-dura",
+    "raio": "2px",
+    "sombra": "dura-deslocada",
+    "colunas": 1
+  },
+  "tipografia": {
+    "display": "Courier",
+    "corpo": "Georgia",
+    "escala": "1.15"
+  },
+  "espacamento": {
+    "ritmo": "14px",
+    "container": "1120px"
+  },
+  "grafico": "nenhum",
+  "rolagem": "pagina-curta"
+}
