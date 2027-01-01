@@ -1,4 +1,4 @@
-import { app, BrowserWindow, shell } from "electron";
+import { app, BrowserWindow, session, shell } from "electron";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -11,5 +11,11 @@ function criarJanela() {
     return { action: "deny" }; });
   janela.loadFile(join(raiz, "index.html"));
 }
-app.whenReady().then(criarJanela);
+// Quarentena nao pede camera, microfone, localizacao nem notificacao:
+// toda permissao do renderer e negada por padrao, sem excecao nomeada.
+app.whenReady().then(() => {
+  session.defaultSession.setPermissionRequestHandler((_wc, _permissao, callback) => callback(false));
+  session.defaultSession.setPermissionCheckHandler(() => false);
+  criarJanela();
+});
 app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });

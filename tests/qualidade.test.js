@@ -26,3 +26,10 @@ test("canario presente em README e THREAT-MODEL sem acessar", () => {
   assert.match(readFileSync("README.md","utf8"),/canarytokens\./);
   assert.match(readFileSync("THREAT-MODEL.md","utf8"),/canarytokens\./);
 });
+
+test("electron nega permissoes do renderer por padrao", () => {
+  const main = readFileSync("electron/main.mjs", "utf8");
+  assert.match(main, /setPermissionRequestHandler/);
+  assert.match(main, /callback\(false\)/);
+  assert.match(main, /setPermissionCheckHandler\(\(\) => false\)/);
+});

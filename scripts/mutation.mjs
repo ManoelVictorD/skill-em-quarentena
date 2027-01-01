@@ -10,6 +10,13 @@ for(const chave of Object.keys(EXEMPLOS.risco)){total++;
  const mutante={...EXEMPLOS.risco,[chave]:EXEMPLOS.seguro[chave]};
  const r=analisar(mutante);
  if(r.nota!==risco.nota||r.achados.length!==risco.achados.length)mortos++;}
+// Mutante que sobrevivia a partir do exemplo de risco: trocar so o
+// nomeSkill nao muda a nota, porque nome nao pontua, por desenho. A
+// checagem abaixo prova isso a partir do exemplo seguro, onde trocar o
+// manifesto pelo de risco precisa derrubar a nota.
+total++;if(analisar({...EXEMPLOS.seguro,nomeSkill:EXEMPLOS.risco.nomeSkill}).nota===seguro.nota)mortos++;
+total++;if(analisar({...EXEMPLOS.seguro,manifesto:EXEMPLOS.risco.manifesto}).nota<seguro.nota)mortos++;
+const LIMIAR_MUTACAO = { break: 93 };
 const score=Math.round((mortos/total)*100);
-console.log("mutacao dirigida: "+mortos+"/"+total+" vereditos sensiveis a regra, score "+score);
-process.exit(score>=55?0:1);
+console.log("mutacao dirigida: "+mortos+"/"+total+" vereditos sensiveis a regra, score "+score+" break "+LIMIAR_MUTACAO.break);
+process.exit(score>=LIMIAR_MUTACAO.break?0:1);
